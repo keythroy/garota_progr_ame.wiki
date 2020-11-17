@@ -1,21 +1,22 @@
 ## Preparar ambiente de desenvolvimento para Java e PHP no Windows64
 
-1 - Baixar e instalar o ([Git](https://git-scm.com/download/win))
+1. Baixar e instalar o ([Git](https://git-scm.com/download/win))
 
-2 - Baixar e instalar o ([VS Code](https://aka.ms/win32-x64-user-stable))
+2. Baixar e instalar o ([VS Code](https://aka.ms/win32-x64-user-stable))
 
-3 - Baixa e instalar o ([JDK](https://www.oracle.com/br/java/technologies/javase/javase-jdk8-downloads.html)) com Java SDK 11 -- observe a pasta de instalação 
-        3.1 - Adicionar JAVA_HOME a variavel PATH do windows
+3. Baixa e instalar o ([JDK](https://www.oracle.com/br/java/technologies/javase/javase-jdk8-downloads.html)) com Java SDK 11 -- observe a pasta de instalação 
+
+        3.1 Adicionar JAVA_HOME a variavel PATH do windows
         3.1.1 digite "Powershell" no windows e abra o terminal
         3.1.2 digite os seguintes comandos:
+        
+            [Environment]::SetEnvironmentVariable("JAVA_HOME", "C:\Program Files\Java\jdk-14.0.1", "Machine")
+            $OLDPATH = [System.Environment]::GetEnvironmentVariable('PATH','machine')
+            $JAVAPATH = [System.Environment]::GetEnvironmentVariable('JAVA_HOME','machine')
+            $NEWPATH = "$OLDPATH;$JAVAPATH\bin"
+            [Environment]::SetEnvironmentVariable("PATH", "$NEWPATH", "Machine")
 
-`           [Environment]::SetEnvironmentVariable("JAVA_HOME", "C:\Program Files\Java\jdk-14.0.1", "Machine")`
-`           $OLDPATH = [System.Environment]::GetEnvironmentVariable('PATH','machine')`
-`           $JAVAPATH = [System.Environment]::GetEnvironmentVariable('JAVA_HOME','machine')`
-`           $NEWPATH = "$OLDPATH;$JAVAPATH\bin"`
-`           [Environment]::SetEnvironmentVariable("PATH", "$NEWPATH", "Machine")`
-
-        3.1.3 - Verificar com o comando java -version, após fechar e abrir o terminal
+3.1.3 - Verificar com o comando java -version, após fechar e abrir o terminal
 
 4 - Baixar e instalar o servidor ([Apache Tomcat](https://downloads.apache.org/tomcat/tomcat-9/v9.0.39/bin/apache-tomcat-9.0.39.exe)) 9
 
